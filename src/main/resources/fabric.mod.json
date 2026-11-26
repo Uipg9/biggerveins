@@ -1,0 +1,25 @@
+{
+	"schemaVersion": 1,
+	"id": "biggerveins",
+	"version": "${version}",
+	"name": "Bigger Veins",
+	"description": "Ore clumps generate about 1.5x bigger (diamond and emerald about 1.3x). Same rarity, same places, just more ore per clump. Ancient debris unchanged. New chunks only.",
+	"authors": ["Uipg9"],
+	"contact": {
+		"homepage": "https://github.com/Uipg9/biggerveins",
+		"sources": "https://github.com/Uipg9/biggerveins"
+	},
+	"license": "CC0-1.0",
+	"icon": "assets/biggerveins/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": ["dev.brian.biggerveins.Biggerveins"],
+		"fabric-client-gametest": ["dev.brian.biggerveins.client.BiggerveinsClientGameTest"]
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.3",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}
