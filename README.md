@@ -20,6 +20,15 @@ A small vanilla-plus Fabric mod for **Minecraft 26.3**: ore clumps generate bigg
 - Data only (overrides `data/minecraft/worldgen/feature/ore_*.json`), no mixins. Only affects newly generated chunks.
 - The large tuff/granite copper and iron veins are not changed.
 
+## Porting
+
+The files in `src/main/resources/data/minecraft/worldgen/feature` are frozen copies of the **26.3** vanilla ore features with only `size` changed. On every Minecraft port, regenerate the vanilla JSON (from `<dir>\data\minecraft\worldgen\feature`), re-apply the sizes, update the vanilla values in `BiggerVeinsTest`, and re-run the tests (the client gametest checks `minecraft:ore_coal` loads with the new size).
+
+```powershell
+# Dump vanilla data (needs JDK 25; quote the -D arg in PowerShell)
+& "C:\Program Files\Java\jdk-25.0.2\bin\java.exe" "-DbundlerMainClass=net.minecraft.data.Main" -jar ~\.gradle\caches\fabric-loom\<mc_version>\minecraft-server.jar --server --output <dir>
+```
+
 ## Build (PowerShell)
 
 ```powershell

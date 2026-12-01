@@ -1,6 +1,6 @@
 # Bigger Veins: working notes for Claude
 
-- Bigger Veins mod. Durability rule lives in DurabilityPolicy (pure Java, unit-tested).
+- Bigger Veins mod. Data-only: `data/minecraft/worldgen/feature/ore_*.json` overrides, checked against vanilla 26.3 values in BiggerVeinsTest.
 - Minecraft 26.3 Fabric mod. Java 25. Unobfuscated: use Mojang names, never add mappings/yarn.
 - TDD: write a failing JUnit test in `src/test` first, then implement. In-game checks go in
   `src/client/.../*ClientGameTest.java`.
