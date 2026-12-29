@@ -2,8 +2,12 @@ package dev.brian.biggerveins;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+import java.io.InputStream;
+import java.net.URL;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.Collections;
 import java.util.Map;
 import java.util.Set;
 import java.util.TreeSet;
@@ -18,7 +22,7 @@ class BiggerVeinsTest {
 	private static final Pattern SIZE = Pattern.compile("\"size\":\\s*(\\d+)");
 	private static final Pattern DISCARD = Pattern.compile("\"discard_chance_on_air_exposure\":\\s*([0-9.]+)");
 
-	/** Vanilla 26.3 values (size, discard_chance_on_air_exposure), read from the 26.3 jar's worldgen/feature JSON. */
+	/** Vanilla 26.4 values (size, discard_chance_on_air_exposure), read from the 26.4.1 jar's worldgen/feature JSON. */
 	private record Vanilla(int size, double discard) {}
 
 	private static final Map<String, Vanilla> VANILLA = Map.ofEntries(
@@ -63,6 +67,28 @@ class BiggerVeinsTest {
 			int size = Integer.parseInt(m.group(1));
 			assertTrue(size > e.getValue().size() && size <= 64, e.getKey() + " size " + size);
 		}
+	}
+
+	/** Only "size" may differ from vanilla, so a new Minecraft version that changes these files fails here. */
+	@Test
+	void onlySizeDiffersFromVanilla() throws Exception {
+		for (String ore : VANILLA.keySet()) {
+			URL vanilla = null;
+			for (URL url : Collections.list(getClass().getClassLoader()
+					.getResources("data/minecraft/worldgen/feature/" + ore + ".json"))) {
+				if (url.getProtocol().equals("jar")) vanilla = url;
+			}
+			assertNotNull(vanilla, ore + " not found in the Minecraft jar");
+			String expected;
+			try (InputStream in = vanilla.openStream()) {
+				expected = new String(in.readAllBytes(), StandardCharsets.UTF_8);
+			}
+			assertEquals(withoutSize(expected), withoutSize(Files.readString(FEATURES.resolve(ore + ".json"))), ore);
+		}
+	}
+
+	private static String withoutSize(String json) {
+		return SIZE.matcher(json).replaceAll("").replaceAll("\\s+", "");
 	}
 
 	@Test

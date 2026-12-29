@@ -16,7 +16,7 @@ import net.minecraft.world.level.levelgen.feature.AbstractOreFeature;
  * (a codec failure in the JSON would leave vanilla's value or fail the world load).
  */
 public class BiggerveinsClientGameTest implements FabricClientGameTest {
-	/** Must match {@code "size"} in data/minecraft/worldgen/feature/ore_coal.json (vanilla 26.3: 17). */
+	/** Must match {@code "size"} in data/minecraft/worldgen/feature/ore_coal.json (vanilla 26.4: 17). */
 	private static final int ORE_COAL_SIZE = 26;
 
 	@Override
